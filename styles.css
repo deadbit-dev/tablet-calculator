@@ -776,7 +776,15 @@ body {
 }
 
 /* Результат остаётся видимым во время ввода. */
-html { touch-action: manipulation; }
+html { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+body {
+  height: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior-y: none;
+}
+.site-header, .site-footer { flex-shrink: 0; }
 button { touch-action: manipulation; }
 .calculator-shell { display: block; }
 /* Подробности уходят под закреплённый заголовок с обычной прокруткой. */
@@ -796,7 +804,7 @@ button { touch-action: manipulation; }
 .result-card { clip-path: inset(0 0 var(--clip-bottom, 0px) round var(--radius-lg)); }
 .result-stats { background: transparent; padding: 0; border: 0; }
 .result-details[hidden] { display: none; }
-.calculator-shell { margin-top: 12px; }
+.calculator-shell { margin-top: 8px; }
 .main-content { flex: none; padding-bottom: 0; }
 @media (max-width: 540px) {
   .site-header { padding: 10px 0; }
