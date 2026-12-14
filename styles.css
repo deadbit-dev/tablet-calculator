@@ -821,10 +821,15 @@ button { touch-action: manipulation; }
   .stat-value { text-align: left; }
 }
 
-/* Оба состояния занимают одну строку сетки одинаковой высоты. */
-.result-status { display: grid; }
-.result-status > * { grid-area: 1 / 1; align-self: start; }
 .result-status .result-weekday-row { margin: 0; }
-.status-measure { visibility: hidden; pointer-events: none; }
-.status-measure .icon-space { flex: 0 0 18px; }
-.result-status:has(#weekend-alert:not([hidden])) .result-weekday-row { visibility: hidden; }
+.warning-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms ease;
+}
+.warning-reveal[aria-hidden="false"] { grid-template-rows: 1fr; }
+.warning-clip { min-height: 0; overflow: hidden; }
+.warning-clip .weekend-alert { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .warning-reveal { transition: none; }
+}

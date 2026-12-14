@@ -92,7 +92,7 @@
   const resultDateEl = document.getElementById("result-date");
   const resultWeekdayEl = document.getElementById("result-weekday");
   const resultRelativeEl = document.getElementById("result-relative");
-  const weekendAlertEl = document.getElementById("weekend-alert");
+  const warningReveal = document.getElementById("warning-reveal");
   const weekendAlertTextEl = document.getElementById("weekend-alert-text");
   const statDailyEl = document.getElementById("stat-daily");
   const statDurationEl = document.getElementById("stat-duration");
@@ -389,9 +389,9 @@
       } else {
         weekendAlertTextEl.textContent = `Обратите внимание: дата окончания таблеток выпадает на ${dayNameAcc}.`;
       }
-      weekendAlertEl.hidden = false;
+      warningReveal.setAttribute("aria-hidden", "false");
     } else {
-      weekendAlertEl.hidden = true;
+      warningReveal.setAttribute("aria-hidden", "true");
     }
 
     // Примечание при неполном остатке на последний день

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Калькулятор таблеток — расчёт даты следующей явки</title>
   <meta name="description" content="Простой онлайн-калькулятор для расчёта даты, когда закончатся выписанные таблетки и пациенту нужно прийти на приём за новым рецептом.">
-  <link rel="stylesheet" href="styles.css?v=bounded-scroll-1">
+  <link rel="stylesheet" href="styles.css?v=content-warning-1">
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
@@ -36,22 +36,22 @@
         <div class="result-eyebrow">Дата следующей явки</div>
         <div class="result-date" id="result-date">—</div>
         <div class="result-status">
-          <div class="weekend-alert status-measure" aria-hidden="true">
-            <span class="icon-space"></span>
-            <span>Явка выпадает на воскресенье — рекомендуем прийти заранее в пятницу, 28 сентября.</span>
-          </div>
           <div class="result-weekday-row">
             <span class="result-weekday" id="result-weekday"></span>
             <span class="result-badge" id="result-relative"></span>
           </div>
 
-          <div id="weekend-alert" class="weekend-alert" hidden>
+          <div class="warning-reveal" id="warning-reveal" aria-hidden="true">
+            <div class="warning-clip">
+              <div id="weekend-alert" class="weekend-alert">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"/>
               <line x1="12" x2="12" y1="8" y2="12"/>
               <line x1="12" x2="12.01" y1="16" y2="16"/>
             </svg>
             <span id="weekend-alert-text"></span>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -263,6 +263,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=bounded-scroll-1"></script>
+  <script src="script.js?v=content-warning-1"></script>
 </body>
 </html>
