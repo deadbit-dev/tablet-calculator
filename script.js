@@ -410,6 +410,19 @@
 
   }
 
+  const card = document.querySelector(".result-card");
+  const details = document.getElementById("result-details");
+  const formSection = document.querySelector(".calculator-shell");
+
+  // Clip only the pixels the form has scrolled past; keep document height stable.
+  function clipDetails() {
+    const overlap = card.getBoundingClientRect().bottom + 12 - formSection.getBoundingClientRect().top;
+    const clipped = Math.min(details.offsetHeight, Math.max(0, overlap));
+    card.style.setProperty("--clip-bottom", clipped + "px");
+  }
+  window.addEventListener("scroll", clipDetails, { passive: true });
+  new ResizeObserver(clipDetails).observe(card);
+
   // Инициализация
   document.getElementById("calc-form").addEventListener("submit", (e) => e.preventDefault());
   updateDateTriggerLabel();

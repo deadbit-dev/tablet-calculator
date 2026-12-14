@@ -791,12 +791,10 @@ button { touch-action: manipulation; }
 .result-details {
   display: grid;
   gap: 12px;
-  padding: 8px 18px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 0;
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding-top: 8px;
 }
+.result-card { clip-path: inset(0 0 var(--clip-bottom, 0px) round var(--radius-lg)); }
+.result-stats { background: transparent; padding: 0; border: 0; }
 .result-details[hidden] { display: none; }
 .calculator-shell { margin-top: 12px; }
 .main-content { flex: none; padding-bottom: 0; }
