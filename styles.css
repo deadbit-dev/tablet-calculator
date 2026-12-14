@@ -784,8 +784,7 @@ button { touch-action: manipulation; }
   position: sticky;
   top: 0;
   z-index: 20;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  border-bottom: 0;
+  border-radius: var(--radius-lg);
   padding: 14px 18px;
 }
 .result-content { gap: 5px; }
@@ -818,7 +817,7 @@ button { touch-action: manipulation; }
 
 /* Оба состояния занимают одну строку сетки одинаковой высоты. */
 .result-status { display: grid; }
-.result-status > * { grid-area: 1 / 1; align-self: center; }
+.result-status > * { grid-area: 1 / 1; align-self: start; }
 .result-status .result-weekday-row { margin: 0; }
 .status-measure { visibility: hidden; pointer-events: none; }
 .status-measure .icon-space { flex: 0 0 18px; }
