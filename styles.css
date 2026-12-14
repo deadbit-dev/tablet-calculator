@@ -780,10 +780,9 @@ html { touch-action: manipulation; }
 button { touch-action: manipulation; }
 .calculator-shell { display: block; }
 .result-card {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  margin-bottom: 16px;
+  position: relative;
+  margin-bottom: 0;
+  pointer-events: auto;
   transition: padding 0.2s ease, box-shadow 0.2s ease;
 }
 html { overflow-anchor: none; }
@@ -808,3 +807,5 @@ html { overflow-anchor: none; }
   .hero-subtitle { display: none; }
   .calc-card { gap: 16px; }
 }
+
+.result-slot { position: sticky; top: 0; z-index: 20; margin-bottom: 16px; pointer-events: none; }

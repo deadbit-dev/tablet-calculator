@@ -411,8 +411,18 @@
   }
 
   const resultCard = document.getElementById("result-card");
+  const resultSlot = resultCard.parentElement;
+  let compact = false;
+  const syncHeight = () => {
+    if (!compact) resultSlot.style.height = `${resultCard.offsetHeight}px`;
+  };
+  new ResizeObserver(syncHeight).observe(resultCard);
   window.addEventListener("scroll", () => {
-    resultCard.classList.toggle("is-compact", window.scrollY > 10);
+    const next = compact ? window.scrollY > 1 : window.scrollY > 40;
+    if (next === compact) return;
+    if (next) syncHeight();
+    compact = next;
+    resultCard.classList.toggle("is-compact", compact);
   }, { passive: true });
 
   // Инициализация
