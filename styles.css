@@ -786,13 +786,20 @@ button { touch-action: manipulation; }
   margin-bottom: 16px;
   transition: padding 0.2s ease, box-shadow 0.2s ease;
 }
+html { overflow-anchor: none; }
+.result-details {
+  display: grid;
+  gap: 14px;
+  max-height: 600px;
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.18s ease;
+}
 .result-card.is-compact { padding: 10px 16px; }
 .result-card.is-compact .result-content { gap: 2px; }
 .result-card.is-compact .result-date { font-size: 1.3rem; }
-.result-card.is-compact .result-weekday-row,
-.result-card.is-compact .weekend-alert,
-.result-card.is-compact .result-stats,
-.result-card.is-compact .remainder-note { display: none; }
+.result-card.is-compact .result-eyebrow { display: none; }
+.result-card.is-compact .result-details { max-height: 0; opacity: 0; }
 @media (max-width: 540px) {
   .site-header { padding: 10px 0; }
   .main-content { padding-top: 0; padding-bottom: 12px; }

@@ -29,18 +29,14 @@
   </header>
 
   <main class="container main-content">
-    <section class="hero">
-      <h1>Когда приходить за новыми таблетками?</h1>
-      <p class="hero-subtitle">
-        Укажите дату выписки, количество таблеток и схему приёма — калькулятор сразу покажет дату следующей явки, когда лекарство закончится.
-      </p>
-    </section>
+
 
       <!-- Блок результата -->
       <aside class="result-card" id="result-card" aria-live="polite">
         <div id="result-valid" class="result-content">
           <div class="result-eyebrow">Дата следующей явки</div>
           <div class="result-date" id="result-date">—</div>
+          <div class="result-details">
           <div class="result-weekday-row">
             <span class="result-weekday" id="result-weekday"></span>
             <span class="result-badge" id="result-relative"></span>
@@ -71,6 +67,7 @@
           </div>
 
           <p class="remainder-note" id="remainder-note" hidden></p>
+          </div>
 
         </div>
 

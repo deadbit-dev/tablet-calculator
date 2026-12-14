@@ -412,7 +412,7 @@
 
   const resultCard = document.getElementById("result-card");
   window.addEventListener("scroll", () => {
-    resultCard.classList.toggle("is-compact", window.scrollY > 100);
+    resultCard.classList.toggle("is-compact", window.scrollY > 10);
   }, { passive: true });
 
   // Инициализация
