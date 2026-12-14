@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Калькулятор таблеток — расчёт даты следующей явки</title>
   <meta name="description" content="Простой онлайн-калькулятор для расчёта даты, когда закончатся выписанные таблетки и пациенту нужно прийти на приём за новым рецептом.">
-  <link rel="stylesheet" href="styles.css?v=wide-result-1">
+  <link rel="stylesheet" href="styles.css?v=weekend-status-1">
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
@@ -35,12 +35,11 @@
       <div id="result-valid" class="result-content">
         <div class="result-eyebrow">Дата следующей явки</div>
         <div class="result-date" id="result-date">—</div>
-      </div>
-        <div id="result-empty" class="result-empty" hidden>
-          Введите корректное количество таблеток и схему приёма (значения больше нуля), чтобы увидеть дату явки.
-        </div>
-    </aside>
-    <div id="result-details" class="result-details">
+        <div class="result-status">
+          <div class="weekend-alert status-measure" aria-hidden="true">
+            <span class="icon-space"></span>
+            <span>Явка выпадает на воскресенье — рекомендуем прийти заранее в пятницу, 28 сентября.</span>
+          </div>
           <div class="result-weekday-row">
             <span class="result-weekday" id="result-weekday"></span>
             <span class="result-badge" id="result-relative"></span>
@@ -55,6 +54,13 @@
             <span id="weekend-alert-text"></span>
           </div>
 
+        </div>
+      </div>
+        <div id="result-empty" class="result-empty" hidden>
+          Введите корректное количество таблеток и схему приёма (значения больше нуля), чтобы увидеть дату явки.
+        </div>
+    </aside>
+    <div id="result-details" class="result-details">
           <div class="result-stats">
             <div class="stat-item">
               <span class="stat-label">Суточный расход</span>
@@ -256,6 +262,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=wide-result-1"></script>
+  <script src="script.js?v=weekend-status-1"></script>
 </body>
 </html>

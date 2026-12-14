@@ -815,3 +815,11 @@ button { touch-action: manipulation; }
   .stat-item { flex-direction: column; gap: 2px; }
   .stat-value { text-align: left; }
 }
+
+/* Оба состояния занимают одну строку сетки одинаковой высоты. */
+.result-status { display: grid; }
+.result-status > * { grid-area: 1 / 1; align-self: center; }
+.result-status .result-weekday-row { margin: 0; }
+.status-measure { visibility: hidden; pointer-events: none; }
+.status-measure .icon-space { flex: 0 0 18px; }
+.result-status:has(#weekend-alert:not([hidden])) .result-weekday-row { visibility: hidden; }
