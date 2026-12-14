@@ -774,3 +774,30 @@ body {
     width: 100%;
   }
 }
+
+/* Результат остаётся видимым во время ввода. */
+html { touch-action: manipulation; }
+button { touch-action: manipulation; }
+.calculator-shell { display: block; }
+.result-card {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin-bottom: 16px;
+  transition: padding 0.2s ease, box-shadow 0.2s ease;
+}
+.result-card.is-compact { padding: 10px 16px; }
+.result-card.is-compact .result-content { gap: 2px; }
+.result-card.is-compact .result-date { font-size: 1.3rem; }
+.result-card.is-compact .result-weekday-row,
+.result-card.is-compact .weekend-alert,
+.result-card.is-compact .result-stats,
+.result-card.is-compact .remainder-note { display: none; }
+@media (max-width: 540px) {
+  .site-header { padding: 10px 0; }
+  .main-content { padding-top: 0; padding-bottom: 12px; }
+  .hero { margin-bottom: 14px; }
+  .hero h1 { font-size: 1.35rem; }
+  .hero-subtitle { display: none; }
+  .calc-card { gap: 16px; }
+}

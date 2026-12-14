@@ -98,14 +98,11 @@
   const statDurationEl = document.getElementById("stat-duration");
   const statLastDayEl = document.getElementById("stat-last-day");
   const remainderNoteEl = document.getElementById("remainder-note");
-  const copyBtn = document.getElementById("copy-btn");
-  const copyBtnText = document.getElementById("copy-btn-text");
 
   // Состояние даты
   let selectedDate = getToday();
   let viewYear = selectedDate.getFullYear();
   let viewMonth = selectedDate.getMonth();
-  let lastSummaryText = "";
 
   // --- Календарь ---
   function updateDateTriggerLabel() {
@@ -411,40 +408,12 @@
       remainderNoteEl.hidden = true;
     }
 
-    // Текст памятки для копирования
-    lastSummaryText = [
-      `Дата выписки: ${formatFullDate(selectedDate)}`,
-      `Выписано: ${formatNum(totalPills)} таб. (по ${formatNum(pillsPerDose)} таб. × ${formatNum(timesPerDay)} раз/день = ${formatNum(dailyDose)} таб./день)`,
-      `Запаса хватит на: ${fullDays} ${pluralize(fullDays, ["день", "дня", "дней"])}`,
-      `Дата следующей явки: ${formatFullDate(visitDate)} (${WEEKDAYS_FULL[visitDate.getDay()]})`
-    ].join("\n");
   }
 
-  // Копирование результата
-  let copyTimer = null;
-  copyBtn.addEventListener("click", async () => {
-    if (!lastSummaryText) return;
-    try {
-      await navigator.clipboard.writeText(lastSummaryText);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = lastSummaryText;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-
-    copyBtn.classList.add("is-copied");
-    copyBtnText.textContent = "Скопировано в буфер!";
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(() => {
-      copyBtn.classList.remove("is-copied");
-      copyBtnText.textContent = "Скопировать памятку";
-    }, 2000);
-  });
+  const resultCard = document.getElementById("result-card");
+  window.addEventListener("scroll", () => {
+    resultCard.classList.toggle("is-compact", window.scrollY > 100);
+  }, { passive: true });
 
   // Инициализация
   document.getElementById("calc-form").addEventListener("submit", (e) => e.preventDefault());
