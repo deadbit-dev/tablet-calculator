@@ -416,14 +416,21 @@
 
   // Clip only the pixels the form has scrolled past; keep document height stable.
   function clipDetails() {
+    // The warning grows over the form. Only the base card occupies document space.
+    const warningHeight = warningReveal.getBoundingClientRect().height;
+
     const gap = parseFloat(getComputedStyle(formSection).marginTop);
     const overlap = card.getBoundingClientRect().bottom + gap - formSection.getBoundingClientRect().top;
-    const clipped = Math.min(details.offsetHeight, Math.max(0, overlap));
+    const clipped = Math.min(details.offsetHeight, Math.max(0, overlap - warningHeight));
     card.style.setProperty("--clip-bottom", clipped + "px");
     const covered = overlap - clipped;
     formSection.style.clipPath = covered > 0 ? `inset(${covered}px -32px -32px)` : "";
   }
   document.body.addEventListener("scroll", clipDetails, { passive: true });
+  const warningBox = warningReveal.querySelector(".warning-clip");
+  new ResizeObserver(() => {
+    card.style.setProperty("--warning-height", warningBox.getBoundingClientRect().height + "px");
+  }).observe(warningBox);
   new ResizeObserver(clipDetails).observe(card);
 
   // Инициализация
