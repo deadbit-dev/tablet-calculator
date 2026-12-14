@@ -44,7 +44,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Фоновый декор */
@@ -779,36 +779,30 @@ body {
 html { touch-action: manipulation; }
 button { touch-action: manipulation; }
 .calculator-shell { display: block; }
+/* Подробности уходят под закреплённый заголовок с обычной прокруткой. */
 .result-card {
-  position: relative;
-  margin-bottom: 0;
-  pointer-events: auto;
-  transition: padding 0.2s ease, box-shadow 0.2s ease;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom: 0;
+  padding: 14px 18px;
 }
-html { overflow-anchor: none; }
+.result-content { gap: 5px; }
 .result-details {
   display: grid;
-  gap: 14px;
-  max-height: 600px;
-  opacity: 1;
-  overflow: hidden;
-  transition: max-height 0.25s ease, opacity 0.18s ease;
+  gap: 12px;
+  padding: 8px 18px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
-.result-card.is-compact { padding: 10px 16px; }
-.result-card.is-compact .result-content { gap: 2px; }
-.result-card.is-compact .result-date { font-size: 1.3rem; }
-.result-card.is-compact .result-eyebrow { display: none; }
-.result-card.is-compact .result-details { max-height: 0; opacity: 0; }
+.result-details[hidden] { display: none; }
+.calculator-shell { margin-top: 12px; }
+.main-content { flex: none; padding-bottom: 0; }
 @media (max-width: 540px) {
   .site-header { padding: 10px 0; }
-  .main-content { padding-top: 0; padding-bottom: 12px; }
-  .hero { margin-bottom: 14px; }
-  .hero h1 { font-size: 1.35rem; }
-  .hero-subtitle { display: none; }
+  .main-content { padding-top: 0; }
   .calc-card { gap: 16px; }
 }
-
-.result-slot { position: sticky; top: 0; z-index: 20; margin-bottom: 16px; pointer-events: none; }
-
-/* Запас прокрутки нужен, чтобы короткая форма могла пройти под закреплённой датой. */
-@media (max-width: 820px) { .main-content { padding-bottom: max(45vh, 280px); } }

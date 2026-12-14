@@ -31,13 +31,16 @@
   <main class="container main-content">
 
 
-      <!-- Блок результата -->
-      <div class="result-slot">
-      <aside class="result-card" id="result-card" aria-live="polite">
-        <div id="result-valid" class="result-content">
-          <div class="result-eyebrow">Дата следующей явки</div>
-          <div class="result-date" id="result-date">—</div>
-          <div class="result-details">
+    <aside class="result-card" aria-live="polite">
+      <div id="result-valid" class="result-content">
+        <div class="result-eyebrow">Дата следующей явки</div>
+        <div class="result-date" id="result-date">—</div>
+      </div>
+        <div id="result-empty" class="result-empty" hidden>
+          Введите корректное количество таблеток и схему приёма (значения больше нуля), чтобы увидеть дату явки.
+        </div>
+    </aside>
+    <div id="result-details" class="result-details">
           <div class="result-weekday-row">
             <span class="result-weekday" id="result-weekday"></span>
             <span class="result-badge" id="result-relative"></span>
@@ -68,15 +71,7 @@
           </div>
 
           <p class="remainder-note" id="remainder-note" hidden></p>
-          </div>
-
-        </div>
-
-        <div id="result-empty" class="result-empty" hidden>
-          Введите корректное количество таблеток и схему приёма (значения больше нуля), чтобы увидеть дату явки.
-        </div>
-      </aside>
-      </div>
+    </div>
 
     <section class="calculator-shell" aria-label="Калькулятор расчёта таблеток">
       <form id="calc-form" class="calc-card" novalidate>

@@ -316,12 +316,12 @@
     const timesPerDay = parsePositiveNumber(timesPerDayInput);
 
     if (!Number.isFinite(totalPills) || !Number.isFinite(pillsPerDose) || !Number.isFinite(timesPerDay)) {
-      resultValid.hidden = true;
+      document.getElementById("result-details").hidden = resultValid.hidden = true;
       resultEmpty.hidden = false;
       return;
     }
 
-    resultValid.hidden = false;
+    document.getElementById("result-details").hidden = resultValid.hidden = false;
     resultEmpty.hidden = true;
 
     const dailyDose = roundClean(pillsPerDose * timesPerDay);
@@ -409,21 +409,6 @@
     }
 
   }
-
-  const resultCard = document.getElementById("result-card");
-  const resultSlot = resultCard.parentElement;
-  let compact = false;
-  const syncHeight = () => {
-    if (!compact) resultSlot.style.height = `${resultCard.offsetHeight}px`;
-  };
-  new ResizeObserver(syncHeight).observe(resultCard);
-  window.addEventListener("scroll", () => {
-    const next = compact ? window.scrollY > 0 : window.scrollY > 4;
-    if (next === compact) return;
-    if (next) syncHeight();
-    compact = next;
-    resultCard.classList.toggle("is-compact", compact);
-  }, { passive: true });
 
   // Инициализация
   document.getElementById("calc-form").addEventListener("submit", (e) => e.preventDefault());
