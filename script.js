@@ -418,7 +418,7 @@
   };
   new ResizeObserver(syncHeight).observe(resultCard);
   window.addEventListener("scroll", () => {
-    const next = compact ? window.scrollY > 1 : window.scrollY > 40;
+    const next = compact ? window.scrollY > 0 : window.scrollY > 4;
     if (next === compact) return;
     if (next) syncHeight();
     compact = next;

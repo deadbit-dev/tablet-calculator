@@ -809,3 +809,6 @@ html { overflow-anchor: none; }
 }
 
 .result-slot { position: sticky; top: 0; z-index: 20; margin-bottom: 16px; pointer-events: none; }
+
+/* Запас прокрутки нужен, чтобы короткая форма могла пройти под закреплённой датой. */
+@media (max-width: 820px) { .main-content { padding-bottom: max(45vh, 280px); } }
